@@ -50,6 +50,9 @@ curl.exe -L -o $zip https://github.com/HaujetZhao/CapsWriter-Offline/releases/do
 Expand-Archive $zip -DestinationPath C:\ -Force      # the zip contains a CapsWriter-Offline\ folder
 ```
 
+If you get "Access to the path ... is denied" (some managed PCs block writing to `C:\`), extract to
+`$HOME` instead and use `$HOME\CapsWriter-Offline` as your install folder below.
+
 If the hash doesn't match, delete the file and don't run anything from it.
 If the release page shows a newer zip, use that zip's name and the sha256 shown next to it.
 
@@ -198,8 +201,8 @@ Start the **server first** and wait until the model has loaded, then start the c
 
 | | Method I (.exe) | Method II (source) |
 |---|---|---|
-| Server | double-click `start_server.exe` or run `.\start_server.exe` | `uv run python start_server.py` |
-| Client | double-click `start_client.exe` or run `.\start_client.exe` | `uv run python start_client.py` (in a second PowerShell window) |
+| Server | double-click `start_server.exe` or run `.\start_server.exe` | `cd $HOME\CapsWriter-Offline; uv run python start_server.py` |
+| Client | double-click `start_client.exe` or run `.\start_client.exe` | in a **second** PowerShell window: `cd $HOME\CapsWriter-Offline; uv run python start_client.py` |
 
 Click into any text box. Hold **CapsLock**, speak, then release. A short tap still toggles CapsLock as usual.
 Minimized windows hide to the tray. The server log is in `logs\server_latest.log`.
@@ -247,5 +250,8 @@ says DML is sometimes slower on integrated GPUs). Keep whichever is faster.
 - **Method I:** download the new zip, verify its hash, extract to a new folder, and copy over `models\`
   and your two config files (re-check new options). To uninstall, delete the folder.
 - **Method II:** run `cd $HOME\CapsWriter-Offline; git checkout uv.lock; git pull; uv sync --default-index https://pypi.org/simple`.
-  If `git pull` complains about your config edits, run `git stash` first and `git stash pop` afterwards. To uninstall, run
+  If `git pull` complains about your config edits, back up your settings and restore the originals first:
+  `Copy-Item config_server.py, config_client.py $HOME\; git checkout -- config_server.py config_client.py; git pull`,
+  then re-apply your changes by hand. Don't copy the old files back over the new ones, because they may lack new options.
+  To uninstall, run
   `Remove-Item -Recurse -Force $HOME\CapsWriter-Offline` and then `uv cache clean`.
