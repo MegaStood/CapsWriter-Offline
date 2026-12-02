@@ -77,6 +77,8 @@ CapsWriter 的特别之处在于追求：
 4.  **启动听写**：双击 `start_client.exe`，**它会自动最小化到托盘菜单**。
 5.  **开始录音**：按住 `CapsLock键` 或 `鼠标侧键X2` 就可以说话了！
 
+> 📘 Windows PowerShell 分步安装教程（英文，含 SHA256 校验、源码运行与 Intel Iris Xe 集显设置）：[docs/windows-setup-iris-xe.md](docs/windows-setup-iris-xe.md)
+
 
 ## ⚙️ 个性化配置
 
