@@ -164,7 +164,7 @@ models\Qwen3-ASR\Qwen3-ASR-1.7B\qwen3_asr_encoder_frontend.onnx
 models\Qwen3-ASR\Qwen3-ASR-1.7B\qwen3_asr_encoder_backend.onnx
 models\Qwen3-ASR\Qwen3-ASR-1.7B\qwen3_asr_llm.gguf
 ```
-The listing should show exactly these three files (verified for q4_k).
+The listing should show these three files (verified for q4_k), plus the folder's original `模型下载链接.txt`.
 
 Other models from the [models release](https://github.com/HaujetZhao/CapsWriter-Offline/releases/tag/models):
 
