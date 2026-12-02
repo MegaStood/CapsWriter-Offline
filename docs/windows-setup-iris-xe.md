@@ -17,6 +17,12 @@ There are two ways to install it. Both give the same app, with the same windows,
 - **Method I: prebuilt .exe** (easiest, about 10 min). Pick this unless you want to review or change the code.
 - **Method II: from source with uv** (about 30 min). You can read the code you run, and there's no prebuilt exe to trust.
 
+**Are they the same version?** Almost. The release page says v2.6 was published on 30 May, but
+its zips were replaced on 14 Sep 2026 (hence `-20260914` in the name). I compared the zip's bundled
+source with the repo: the config files are identical and the code differs only by the newest commit
+(84912d5, 14 Sep), a fix for dropped characters where long recordings are stitched together. The exe
+bundles Python 3.13, while source runs on 3.14. All steps below apply to both.
+
 After either method, do the shared steps: **A. model**, **B. configure**, **C. start**.
 
 Commands are for **PowerShell** (Start → type `powershell` → Enter). Run them one line at a time,
